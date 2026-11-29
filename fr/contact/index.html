@@ -31,6 +31,7 @@
     <input type="hidden" name="_captcha" value="false">
     <input type="hidden" name="_next" value="https://boadis.com/fr/contact/?sent=1">
     <input type="hidden" name="browsing_history" id="ctx-field" value="">
+    <input type="hidden" name="channel" id="ch-field" value="">
     <p hidden><label>Leave this empty: <input name="_honey"></label></p>
     <input type="text" name="name" placeholder="Votre nom" required>
     <input type="text" name="company" placeholder="Société">
@@ -41,6 +42,7 @@
          background:#f2f6fc;border:1px solid #dbe6f5;font-size:14px;line-height:1.7"></div>
     <input type="tel" name="whatsapp" placeholder="WhatsApp" required>
     <input type="email" name="email" placeholder="E-mail (facultatif)">
+    <select name="found" id="found"><option value="">Comment nous avez-vous trouvés ? (facultatif)</option><option value="Recherche Google / Bing">Recherche Google / Bing</option><option value="Recommandation (WhatsApp / WeChat)">Recommandation (WhatsApp / WeChat)</option><option value="Plateforme B2B">Plateforme B2B</option><option value="Salon">Salon</option><option value="Recommandation">Recommandation</option><option value="Autre">Autre</option></select>
     <input type="text" name="model" placeholder="Modèle souhaité">
     <input type="number" name="qty" placeholder="Quantité">
     <textarea name="message" placeholder="Message (port de destination, finition, budget)"></textarea>
@@ -68,6 +70,25 @@
       box.style.display = 'block';
     }
     sel.addEventListener('change', paint);
+
+    // ---- 来源打标：utm_source > ref > referrer > direct；访客手选优先 ----
+    (function () {
+      var q = new URLSearchParams(location.search);
+      var auto = (q.get('utm_source') || '').trim();
+      if (!auto && q.get('ref')) auto = 'ref:' + q.get('ref').trim();
+      if (!auto && document.referrer) {
+        try { auto = 'ref:' + new URL(document.referrer).hostname; } catch (e) {}
+      }
+      if (!auto) auto = 'direct';
+      var ch = document.getElementById('ch-field');
+      var fd = document.getElementById('found');
+      var f = document.getElementById('lead-form');
+      if (f) {
+        f.addEventListener('submit', function () {
+          ch.value = (fd && fd.value) ? fd.value : auto;
+        });
+      }
+    })();
     if (sel.value) paint();
     box.addEventListener('click', function (e) {
       var a = e.target.closest ? e.target.closest('a.wa-link') : null;
