@@ -53,6 +53,13 @@ justify-content:center;color:#7d8fb3;font-size:12px;text-align:center;padding:10
 .exp-price{font-size:12.5px;color:#54607a;margin:6px 0 10px}
 .exp-price b{color:#0b1f3a}
 .exp-price i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:5px}
+.exp-bandwrap{margin:10px 0 26px}
+.exp-bandcap{font-size:11.5px;color:#7b8798;margin:0 0 5px}
+.exp-band{width:100%;border-collapse:collapse;font-size:12px}
+.exp-band th{text-align:left;color:#5b6a80;font-weight:600;padding:3px 6px;border-bottom:1px solid #e3e8f0}
+.exp-band td{padding:3px 6px;border-bottom:1px solid #eef1f6;color:#33415c}
+.exp-band td:nth-child(2),.exp-band th:nth-child(2){text-align:right}
+.exp-band td:nth-child(3),.exp-band th:nth-child(3){text-align:right}
 .exp-plot{padding-top:10px}
 .exp{margin:30px 0 10px;border:1px solid #e3e9f3;border-radius:14px;padding:20px 22px 14px;
 background:linear-gradient(180deg,#fdfefe 0%,#f6f9fd 100%);box-shadow:0 2px 10px rgba(21,38,71,.05)}
