@@ -94,6 +94,7 @@ input,textarea,select{width:100%;border:1px solid var(--line);border-radius:8px;
 textarea{min-height:96px;resize:vertical}
 label{display:block;font-size:13px;color:var(--grey);margin:12px 0 6px}
 .note{font-size:13px;color:var(--grey);margin-top:14px}
+.erp4{margin:8px 0 0;padding-left:18px}.erp4 li{margin:8px 0;font-size:13.8px;line-height:1.65;color:var(--ink)}.erp4 b{color:var(--navy)}
 footer{background:#0f1a2c;color:#8fa6c4;font-size:13px;padding:28px 0}
 @media(max-width:900px){.grid3,.grid2,.tiers,.steps,.case .nums{grid-template-columns:1fr}h1{font-size:30px}.contact .inner{grid-template-columns:1fr}table.cmp{font-size:13.4px}}
 </style>
@@ -225,6 +226,47 @@ footer{background:#0f1a2c;color:#8fa6c4;font-size:13px;padding:28px 0}
   <div class="crmimg" style="margin-top:26px"><img src="assets/shot-crm.png" alt="小满 OKKI 字段映射表"></div>
 </div></section>
 
+
+<section id="erp"><div class="wrap">
+  <div class="sec-head"><h2>接单之后：一张单从签合同到装柜，不用再靠一堆 Excel</h2>
+    <p>站负责“让人来”，这套负责“来了别乱”：订单、采购、车辆、许可证、报关、回款，按 VIN 串成一条链。</p></div>
+  <div class="grid3">
+    <div class="pain"><h4>你现在的样子</h4>
+      <p>客户订单一张表、采车一张表、车辆分配又是一张表；VIN 在三个文件里各写一遍；许可证批到哪一台、哪台还没进仓，只有跟单的人心里清楚。人一走，账就断。</p></div>
+    <div class="pain"><h4>系统里怎么做</h4>
+      <p>一张订单进去，采车、分车、刷机、进仓、许可证、报关、装柜七个动作都记在同一台车的名下；<b>没有 VIN 就不算分配</b>，缺一台就红色提示。</p></div>
+    <div class="pain"><h4>你能得到什么</h4>
+      <p>每天早上看一页：哪些车到了没分给客户（积压）、哪些订单还差几台（缺口）、哪些车有许可证没报关（卡住）、哪张单毛利倒挂。</p></div>
+  </div>
+
+  <div class="grid2" style="margin-top:30px">
+    <div class="card"><h3>四个跟别家不一样的地方</h3>
+      <ul class="erp4">
+        <li><b>VIN 一条链</b>　采购 → 分配 → 刷机/加装 → 进仓 → 许可证 → 报关 → 装柜，一台车一行看全</li>
+        <li><b>SKU 缺口看板</b>　按车型+颜色算「客户要多少 − 已分配 − 可分配池」，直接告诉采购还差几台</li>
+        <li><b>双汇率、手填</b>　对客户一个结算汇率、对上游一个采购汇率，分开记，汇兑差不会糊在一起</li>
+        <li><b>权限与留痕</b>　销售、财务、只读三种角色；谁在什么时候改了哪张单的钱，日志里查得到</li>
+      </ul>
+    </div>
+    <div class="card"><h3>它不做什么（先把话说清）</h3>
+      <p>不碰退税：新车出口的退税在通道方那头，我们只按“不含税采购价 + 通道费 + 运杂费”算成本，账不会因此虚高。<br>
+      不做自动汇率：汇率按你实际结汇/购汇的价手填，系统不替你猜。<br>
+      不替代报关行：许可证、报关要素按实车填，申报仍由报关行复核。</p>
+      <p class="note">能单独买，不绑网站；也跟单证打通——订单里点一下，7 套单证按这台车的 VIN 直接出。</p>
+    </div>
+  </div>
+
+  <div class="docsrow" style="margin-top:22px">
+    <span class="dprice">订单成本版 <b>¥6,800</b> 首年</span>
+    <span class="dprice">次年 <b>¥2,800</b></span>
+    <span class="dprice">+单证对接 <b>¥2,800</b></span>
+    <span class="dprice">+询盘对接 <b>¥1,800</b></span>
+    <span class="dprice">多主体 <b>¥2,400</b>/年</span>
+    <a class="dlink" href="#contact">想先看你自己的流程能不能装进去 →</a>
+  </div>
+  <p class="note" style="margin-top:10px">交付形态：装在你自己的电脑/服务器上，数据是本地一个文件，备份＝复制文件；不按账号收费，也不锁数据。</p>
+</div></section>
+
 <section class="price"><div class="wrap">
   <div class="sec-head"><h2>三档打包</h2><p>建站 + 单证一起做，比分开找人省 30% 以上；次年费用只覆盖“数据更新 + 维护 + 改稿”，不是保护费。</p></div>
   <div class="tiers">
@@ -241,7 +283,7 @@ footer{background:#0f1a2c;color:#8fa6c4;font-size:13px;padding:28px 0}
     <div class="tier"><h3>旗舰</h3><div class="p">¥25,800<small> / 首年</small></div>
       <ul><li>五语站点</li><li>全部车型 + 商用车线</li><li>目的国页不限（按需逐个加）</li><li>中文站（内部与国内合作方用，可选外发）</li><li>来源归因月报（渠道 → 询盘 → 报价）</li>
         <li>装载量口径自定义（含铁路/框架柜）</li><li>CRM 实时对接（Webhook）+ 自定义字段映射</li>
-        <li>单证 + 客户门户</li><li>每月一页报表 + 季度复盘会</li>
+        <li>单证 + 客户门户</li><li>订单成本系统（含采购/车辆/许可证/报关/回款，标准版）</li><li>每月一页报表 + 季度复盘会</li>
         <li>次年 ¥12,800（含数据更新 + 无限次改稿）</li></ul></div>
   </div>
 
@@ -253,6 +295,8 @@ footer{background:#0f1a2c;color:#8fa6c4;font-size:13px;padding:28px 0}
     <tr><th>加目的国页</th><th>¥300 / 个</th><td>含税费口径、认证、物流三段文案</td></tr>
     <tr><th>加语言</th><th>¥1,500 / 语种</th><td>同一后台，一次加全站</td></tr>
     <tr><th>改版式 / 换主题</th><th>¥500 / 次</th><td>不改信息架构的前提下</td></tr>
+    <tr><th>订单系统（独立买）</th><th>¥6,800 首年 / ¥2,800 次年</th><td>含订单、采购、车辆全流程、许可证报关、回款、导出 12 页</td></tr>
+    <tr><th>订单系统 + 单证打通</th><th>+¥2,800 首年 / +¥1,200 次年</th><td>订单里直接出 7 套单证，VIN 与合同号自动带过去</td></tr>
     <tr><th>视频 / 素材包</th><th>另议</th><td>目前不做标准报价，按项目单谈</td></tr>
   </table>
 </div></section>
