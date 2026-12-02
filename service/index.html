@@ -95,6 +95,18 @@ textarea{min-height:96px;resize:vertical}
 label{display:block;font-size:13px;color:var(--grey);margin:12px 0 6px}
 .note{font-size:13px;color:var(--grey);margin-top:14px}
 .erp4{margin:8px 0 0;padding-left:18px}.erp4 li{margin:8px 0;font-size:13.8px;line-height:1.65;color:var(--ink)}.erp4 b{color:var(--navy)}
+.path{display:grid;grid-template-columns:1fr 34px 1fr 34px 1fr;gap:0;align-items:stretch;margin-top:8px}
+.path .pcard{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px 22px 20px}
+.path .pcard .pno{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.08em;color:#fff;background:var(--navy);border-radius:999px;padding:3px 10px}
+.path .pcard h3{margin:12px 0 6px;font-size:19px}
+.path .pcard .pprice{font-size:22px;font-weight:800;color:var(--navy);margin:6px 0}
+.path .pcard .pprice small{font-size:13px;font-weight:600;color:var(--grey)}
+.path .pcard ul{margin:10px 0 0;padding-left:18px}
+.path .pcard li{font-size:13.6px;line-height:1.7;color:var(--ink);margin:4px 0}
+.path .arrow{display:flex;align-items:center;justify-content:center;color:#b9c6d8;font-size:22px;font-weight:700}
+.path .pcard.p3{background:linear-gradient(180deg,#f4f8ff,#fff);border-color:#c8d8f0}
+.path .why{margin-top:14px;font-size:13.4px;color:var(--grey);text-align:left;letter-spacing:0}
+@media(max-width:900px){.path{grid-template-columns:1fr}.path .arrow{height:24px;transform:rotate(90deg)}}
 footer{background:#0f1a2c;color:#8fa6c4;font-size:13px;padding:28px 0}
 @media(max-width:900px){.grid3,.grid2,.tiers,.steps,.case .nums{grid-template-columns:1fr}h1{font-size:30px}.contact .inner{grid-template-columns:1fr}table.cmp{font-size:13.4px}}
 </style>
@@ -112,6 +124,48 @@ footer{background:#0f1a2c;color:#8fa6c4;font-size:13px;padding:28px 0}
     <a class="btn btn-ghost" href="#case">看脱敏试做 →</a>
   </div>
 </div></header>
+
+<section class="pain" id="path" style="background:#f6f8fc"><div class="wrap">
+  <div class="sec-head"><h2>别一上来就建站：三步走，每一步都能停</h2>
+    <p>先花小钱验证判断，再花中钱验证交付，最后才是一次性的大投入。三步都做了的人，才有资格谈年费。</p></div>
+  <div class="path">
+    <div class="pcard">
+      <span class="pno">STEP 1</span>
+      <h3>先看清这个国家</h3>
+      <div class="pprice">¥5,000 <small>/ 单国报告</small></div>
+      <ul>
+        <li>12 页：规模、价格带、准入、落地成本、买家画像、风险</li>
+        <li>配 3 分钟视频版，老板在车上就能看完</li>
+        <li>告诉你：这个国家值不值得投，先做哪个价格段</li>
+      </ul>
+    </div>
+    <div class="arrow">→</div>
+    <div class="pcard">
+      <span class="pno">STEP 2</span>
+      <h3>再做一国试做</h3>
+      <div class="pprice">¥2,980 <small>可全额抵扣</small></div>
+      <ul>
+        <li>1 个目的国页 + 3 个车型页 + 表单接邮箱</li>
+        <li>3–5 天出效果，直接发给客户看</li>
+        <li>签约正式版时这 2,980 全额抵掉</li>
+      </ul>
+    </div>
+    <div class="arrow">→</div>
+    <div class="pcard p3">
+      <span class="pno">STEP 3</span>
+      <h3>最后上三件包</h3>
+      <div class="pprice">¥33,800 <small>首年 · 次年 15,000</small></div>
+      <ul>
+        <li>独立站 + 订单系统 + 售后，一套 VIN 跑到底</li>
+        <li>含决策包与试做包的全部内容，不重复收费</li>
+        <li>年费含数据更新、12 次改稿、备份与恢复</li>
+      </ul>
+    </div>
+  </div>
+  <p class="why">为什么这么排：直接推 33,800，十个里有九个说“先看看”；先给判断、再给样品、最后给整套，
+  同样的预算，客户每一步都知道自己在买什么。</p>
+</div></section>
+
 
 <section class="pain"><div class="wrap">
   <div class="sec-head"><h2>三个问题，模板站解决不了</h2>
