@@ -186,10 +186,11 @@ document.getElementById('send').onclick = async () => {
       method: 'POST',
       headers: {'Content-Type': 'application/json', 'Accept': 'application/json'},
       body: JSON.stringify({
-        _subject: '出口体检 · ' + c.cn + ' · ' + m.slug + ' · FOB $' + fIn.value,
+        _subject: '出口体检 · ' + c.cn + ' · ' + m.name + ' · FOB $' + fIn.value,
         email: em,
         country: c.cn + ' / ' + c.en,
-        model: m.slug,
+        model: m.name,
+        model_id: m.slug,
         fob: fIn.value,
         landed: document.querySelector('.total b') ? document.querySelector('.total b').textContent : '',
         source: 'check-page',
