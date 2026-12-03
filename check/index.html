@@ -28,6 +28,10 @@ button:hover{background:#16304f}
 .res{margin:26px 0 0;display:none}
 .res.on{display:block}
 .verdict{border-radius:12px;padding:16px 18px;font-size:15px;margin-bottom:16px}
+.v-rhd{background:#FDECEC;border:1.5px solid #E0A0A0;color:#8A2A2A}
+.v-rhd > b{display:block;font-size:17px;margin-bottom:8px}
+.v-rhd .rhd-note{font-size:13.5px;line-height:1.7;color:#7A3B3B}
+.v-rhd .rhd-note b{font-weight:600;color:#8A2A2A}
 .v-ok{background:#eaf7f0;border:1px solid #bfe6d2;color:var(--ok)}
 .v-warn{background:#fff7e8;border:1px solid #f3ddb0;color:var(--warn)}
 .v-bad{background:#fdecec;border:1px solid #f2c4c4;color:var(--bad)}
@@ -159,14 +163,15 @@ function verdict(c, m) {
   let level = 'ok', why = [];
   const age = c.age || '';
   if (!c.rates) { level = 'warn'; why.push('这个国家的税率库还没核实，落地价暂缺；下面的准入条件可以先看'); }
-  if (c.drive && c.drive.indexOf('右') >= 0) { level = 'bad'; why.push('右舵市场：中国左舵车不能直接上牌'); }
+  const rhd = !!(c.drive && c.drive.indexOf('右') >= 0);
+  if (rhd) { level = 'bad'; why.push('右舵市场：中国左舵车不能在当地注册上牌'); }
   if (/二手车.{0,6}禁止|禁止.{0,6}二手车|禁止进口/.test(age)) { level = 'bad'; why.push('二手车禁止进口：' + age); }
   else if (/3 年|三年/.test(age) && /二手车/.test(age)) { if (level !== 'bad') level = 'warn'; why.push('二手车车龄上限很紧：' + age); }
   if (c.oem === 'dealer') { if (level !== 'bad') level = 'warn'; why.push('发票须由厂家或其授权方开具：平贸难直接进，通常要走经销商或个人通道'); }
   if (c.oem === 'not' && c.solo === 'yes') { if (level === 'ok') level = 'warn'; why.push('可单台走个人/自用通道，但受车龄、外汇与转售限制'); }
   if (c.preship && /强制/.test(c.preship)) { why.push('装运前检验：' + c.preship); }
   if (c.duty >= 35) { if (level === 'ok') level = 'warn'; why.push('关税 ' + c.duty + '% 偏高，落地价约 FOB 的 1.6 倍以上'); }
-  return { level, why };
+  return { level, why, rhd };
 }
 
 function landedOf(c, fob) {
@@ -207,9 +212,13 @@ document.getElementById('go').onclick = () => {
   const { cif, duty, other, vat, landed } = calc;
   const v = verdict(c, m);
   const label = {ok: ['可以试，但先确认下面几条', 'v-ok'], warn: ['有条件：先把卡点解决', 'v-warn'], bad: ['这条路大概率不通', 'v-bad']}[v.level];
+  const head = v.rhd
+    ? `<div class="verdict v-rhd"><b>${c.cn} 是右舵市场：中国左舵车不能上牌</b>
+        <div class="rhd-note">当地注册只认右舵车，转口也解决不了注册问题——想覆盖只能做<b>不注册的过境/转口</b>或<b>拆件/改装</b>，实操上不建议把它当作目标市场。下面这些税只是让你知道成本量级，不是可做的信号。</div></div>`
+    : `<div class="verdict ${label[1]}"><b>${label[0]}</b>${v.why.length ? '<br>' + v.why.map(w => '· ' + w).join('<br>') : ''}</div>`;
 
   document.getElementById('res').innerHTML = `
-    <div class="verdict ${label[1]}"><b>${label[0]}</b>${v.why.length ? '<br>' + v.why.map(w => '· ' + w).join('<br>') : ''}</div>
+    ${head}
     <div class="grid">
       ${c.rates ? `<div class="card"><h3>落地成本（估算）${c.est ? ' <span class="tag">区域估算</span>' : ''}</h3>
         <div class="kv"><span>FOB</span><b>${money(fob)}</b></div>
