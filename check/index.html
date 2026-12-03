@@ -40,6 +40,12 @@ button:hover{background:#16304f}
 .total{font-size:19px;color:var(--navy)}
 .muted{color:var(--grey);font-size:12.5px;margin-top:10px}
 .tag{display:inline-block;padding:1px 8px;border-radius:99px;font-size:11.5px;background:#eef2f8;color:#42526b;margin-right:6px}
+.next{margin:18px 0 0;border:1px solid #dbe3ee;border-left:4px solid var(--navy);border-radius:12px;padding:14px 18px;background:#f7fafd;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.next .nq{font-size:14.5px;font-weight:700;color:var(--navy)}
+.next .na{display:flex;gap:8px;flex-wrap:wrap}
+.next .na a,.next .na button{font:inherit;font-size:13px;cursor:pointer;border-radius:8px;padding:8px 14px;text-decoration:none;border:1px solid var(--navy)}
+.next .na .p{background:var(--navy);color:#fff}
+.next .na .g{background:#fff;color:var(--navy)}
 .lead{margin:26px 0 0;border:1px solid #dbe3ee;border-radius:14px;padding:18px 20px;background:#fbfcfe}
 .lead h3{margin:0 0 6px;font-size:15px;color:var(--navy)}
 .leadrow{display:flex;gap:10px;margin-top:12px;max-width:520px}
@@ -226,6 +232,13 @@ document.getElementById('go').onclick = () => {
         <div class="muted">${c.note || ''}</div>
       </div>
     </div>
+    <div class="next">
+      <div class="nq">想知道这个国家谁在卖、卖什么价？</div>
+      <div class="na">
+        <a class="g" id="nx-mkt" href="/markets/">看这个国家的目的国页</a>
+        <button class="p" id="nx-report" type="button">要一份 12 页的国别报告 →</button>
+      </div>
+    </div>
     <div class="muted">${c.conf === '待核' ? '注：该国税则仍在校验中，数字仅供量级参考。' : ''}</div>
     ${c.rates ? renderCmp(fob, c) : ''}`;
   document.getElementById('res').classList.add('on');
@@ -233,6 +246,17 @@ document.getElementById('go').onclick = () => {
     const i = D.countries.findIndex(x => x.slug === tr.dataset.slug);
     if (i >= 0) { cSel.value = i; document.getElementById('go').click(); }
   });
+  const nx = document.getElementById('nx-mkt');
+  if (nx) {
+    nx.href = c.has_page ? ('/markets/' + c.slug + '/') : '/contact/';
+    nx.textContent = c.has_page ? ('看 ' + c.cn + ' 谁在卖、卖什么价') : '这个国家还没页面，找我们要';
+  }
+  const nr = document.getElementById('nx-report');
+  if (nr) nr.onclick = () => {
+    const box = document.getElementById('lead');
+    if (box) { box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      const em = document.getElementById('em'); if (em) setTimeout(() => em.focus(), 400); }
+  };
   const a = document.getElementById('cta2');
   if (a) { a.href = c.has_page ? ('/markets/' + c.slug + '/') : '/contact/';
     a.textContent = c.has_page ? ('看 ' + c.cn + ' 的目的国页面') : '这个国家还没页面，联系我们'; }
