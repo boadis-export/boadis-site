@@ -28,6 +28,10 @@ button:hover{background:#16304f}
 .res{margin:26px 0 0;display:none}
 .res.on{display:block}
 .verdict{border-radius:12px;padding:16px 18px;font-size:15px;margin-bottom:16px}
+.lhdrow{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:10px 0 4px}
+.chk{display:inline-flex;gap:6px;align-items:center;font-size:13.5px;color:var(--navy);cursor:pointer}
+.chk input{width:15px;height:15px;accent-color:#1F3A5F}
+.cnt{font-weight:400;color:#7A8794;font-size:12.5px}
 .v-rhd{background:#FDECEC;border:1.5px solid #E0A0A0;color:#8A2A2A}
 .v-rhd > b{display:block;font-size:17px;margin-bottom:8px}
 .v-rhd .rhd-note{font-size:13.5px;line-height:1.7;color:#7A3B3B}
@@ -85,10 +89,14 @@ button:hover{background:#16304f}
 
   <div class="panel">
     <div class="row">
-      <div><label>目的国</label><select id="c"></select></div>
+      <div><label>目的国 <span class="cnt" id="cnt"></span></label><select id="c"></select></div>
       <div><label>车型（可输入搜索）</label><input id="m" list="mlist" autocomplete="off" placeholder="例如 Geely Coolray"><datalist id="mlist"></datalist></div>
       <div><label>FOB（美元）</label><input id="f" type="number" min="1000" step="100" value="12000"></div>
       <div><button id="go">开始体检</button></div>
+    </div>
+    <div class="lhdrow">
+      <label class="chk"><input type="checkbox" id="lhd" checked> 只看左舵（能上牌）</label>
+      <span class="muted" style="margin:0">右舵市场（如赞比亚、津巴布韦、肯尼亚）左舵车不能注册，默认不显示；需要时取消勾选。</span>
     </div>
     <div class="muted">数据为公开来源整理（2026-11 更新），用于估算量级；正式报关前请以当地报关行为准。</div>
   </div>
@@ -126,8 +134,24 @@ const DEF_M = (() => {
   for (const p of pref) { const i = D.models.findIndex(x => x.slug === p); if (i >= 0) return i; }
   const i = D.models.findIndex(x => x.slug.indexOf('geely') === 0);
   return i < 0 ? 0 : i; })();
-D.countries.forEach((x, i) => { const o = document.createElement('option'); o.value = i;
-  o.textContent = x.cn + ' · ' + x.en + (x.rates ? '' : '（税费待补）'); cSel.appendChild(o); });
+const isLhd = x => !(x.drive && x.drive.indexOf('右') >= 0);
+const lhdBox = document.getElementById('lhd'), cntEl = document.getElementById('cnt');
+const nLhd = D.countries.filter(isLhd).length;
+function fillCountries(keep) {
+  const onlyLhd = lhdBox.checked;
+  const cur = keep ? cSel.value : null;
+  cSel.innerHTML = '';
+  D.countries.forEach((x, i) => {
+    if (onlyLhd && !isLhd(x)) return;
+    const o = document.createElement('option');
+    o.value = i;
+    o.textContent = x.cn + ' · ' + x.en + (x.rates ? '' : '（税费待补）');
+    cSel.appendChild(o);
+  });
+  cntEl.textContent = onlyLhd ? `（${nLhd} 个可上牌）` : `（共 ${D.countries.length} 个）`;
+  if (cur !== null && [...cSel.options].some(o => o.value === cur)) cSel.value = cur;
+}
+fillCountries(false);
 const MLIST = document.getElementById('mlist');
 D.models.forEach(x => { const o = document.createElement('option');
   o.value = x.name; o.label = 'FOB $' + x.lo.toLocaleString() + ' 起'; MLIST.appendChild(o); });
@@ -144,6 +168,11 @@ function pickModel(quiet) {
 mSel.addEventListener('input', () => pickModel(false));
 mSel.addEventListener('change', () => pickModel(true));
 cSel.value = DEF_C >= 0 ? DEF_C : 0;
+lhdBox.addEventListener('change', () => {
+  fillCountries(false);
+  if (![...cSel.options].some(o => o.value === String(cSel.value))) cSel.selectedIndex = 0;
+  document.getElementById('go').click();
+});
 mSel.value = D.models[DEF_M].name;
 fIn.value = D.models[DEF_M].lo;
 
@@ -151,7 +180,10 @@ fIn.value = D.models[DEF_M].lo;
 const QS = new URLSearchParams(location.search);
 if (QS.get('c')) {
   const ci = D.countries.findIndex(x => x.slug === QS.get('c'));
-  if (ci >= 0) cSel.value = ci;
+  if (ci >= 0) {
+    if (lhdBox.checked && !isLhd(D.countries[ci])) { lhdBox.checked = false; fillCountries(false); }
+    cSel.value = ci;
+  }
 }
 if (QS.get('m')) { mSel.value = QS.get('m'); pickModel(true); }
 if (QS.get('f')) { const v = Number(QS.get('f')); if (v >= 1000) fIn.value = v; }
@@ -183,7 +215,7 @@ function landedOf(c, fob) {
 }
 
 function renderCmp(fob, cur) {
-  const rows = D.countries.filter(c => c.rates).map(c => ({ c, ...landedOf(c, fob) }))
+  const rows = D.countries.filter(c => c.rates && isLhd(c)).map(c => ({ c, ...landedOf(c, fob) }))
     .sort((a, b) => a.landed - b.landed);
   const top = rows.slice(0, 12);
   const rank = rows.findIndex(r => r.c.slug === cur.slug) + 1;
@@ -199,7 +231,7 @@ function renderCmp(fob, cur) {
     body += row(rows[rank - 1], `<span class="tag" style="margin-left:6px">当前 · 第 ${rank} 位</span>`);
   }
   return `<div class="cmp"><h3>同一台车，换个国家落地多少钱</h3>
-    <div class="muted" style="margin-top:0">按落地价从低到高，共 ${rows.length} 国有税率可比，显示前 12；点一行直接切换。</div>
+    <div class="muted" style="margin-top:0">按落地价从低到高，共 ${rows.length} 个左舵国有税率可比，显示前 12；点一行直接切换。</div>
     <table><thead><tr><th>国家</th><th class="num">关税</th><th class="num">落地</th><th class="num">×FOB</th></tr></thead>
     <tbody>${body}</tbody></table></div>`;
 }
