@@ -40,6 +40,10 @@ button:hover{background:#16304f}
 .total{font-size:19px;color:var(--navy)}
 .muted{color:var(--grey);font-size:12.5px;margin-top:10px}
 .tag{display:inline-block;padding:1px 8px;border-radius:99px;font-size:11.5px;background:#eef2f8;color:#42526b;margin-right:6px}
+.lead{margin:26px 0 0;border:1px solid #dbe3ee;border-radius:14px;padding:18px 20px;background:#fbfcfe}
+.lead h3{margin:0 0 6px;font-size:15px;color:var(--navy)}
+.leadrow{display:flex;gap:10px;margin-top:12px;max-width:520px}
+.leadrow input{flex:1}
 .cta{margin:26px 0 10px;border-top:1px solid var(--line);padding-top:20px;display:flex;gap:12px;flex-wrap:wrap;align-items:center}
 .cta a.btn{display:inline-block;padding:11px 20px;border-radius:9px;background:var(--navy);color:#fff;text-decoration:none;font-size:14px}
 .cta a.ghost{background:#fff;color:var(--navy);border:1px solid var(--navy)}
@@ -72,6 +76,16 @@ button:hover{background:#16304f}
   </div>
 
   <div class="res" id="res"></div>
+
+  <div class="lead" id="lead">
+    <h3>把这份测算发给你（含 12 页报告目录）</h3>
+    <p class="muted" style="margin-top:0">留个邮箱，我们把上面这台车、这个国家的完整测算发你，顺便附上完整报告的目录。不发广告。</p>
+    <div class="leadrow">
+      <input id="em" type="email" placeholder="your@email.com" autocomplete="email">
+      <button id="send">发送给我</button>
+    </div>
+    <div class="muted" id="leadmsg"></div>
+  </div>
 
   <div class="cta">
     <a class="btn" href="/contact/" id="cta1">要一份 12 页的国别报告</a>
@@ -158,6 +172,39 @@ document.getElementById('go').onclick = () => {
 };
 
 document.getElementById('go').click();
+
+const FS = atob('aHR0cHM6Ly9mb3Jtc3VibWl0LmNvL2FqYXgvMTUyNDMyMjU0NEBxcS5jb20=');
+document.getElementById('send').onclick = async () => {
+  const em = document.getElementById('em').value.trim();
+  const msg = document.getElementById('leadmsg');
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)) { msg.textContent = '邮箱格式不对，再检查一下。'; return; }
+  const c = D.countries[cSel.value], m = D.models[mSel.value];
+  const btn = document.getElementById('send');
+  btn.disabled = true; btn.textContent = '发送中…'; msg.textContent = '';
+  try {
+    const r = await fetch(FS, {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json', 'Accept': 'application/json'},
+      body: JSON.stringify({
+        _subject: '出口体检 · ' + c.cn + ' · ' + m.slug + ' · FOB $' + fIn.value,
+        email: em,
+        country: c.cn + ' / ' + c.en,
+        model: m.slug,
+        fob: fIn.value,
+        landed: document.querySelector('.total b') ? document.querySelector('.total b').textContent : '',
+        source: 'check-page',
+        page: location.href
+      })
+    });
+    if (!r.ok) throw new Error('http ' + r.status);
+    msg.textContent = '已发送，请查收邮箱（可能在垃圾箱）。急的话微信 L15988336681。';
+    document.getElementById('em').value = '';
+  } catch (e) {
+    msg.textContent = '发送失败，直接微信 L15988336681 或发邮件 sales@boadis.com。';
+  } finally {
+    btn.disabled = false; btn.textContent = '发送给我';
+  }
+};
 </script>
 </body>
 </html>
