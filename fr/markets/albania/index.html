@@ -30,8 +30,49 @@
       <ul style="font-size:14.5px;line-height:1.9"><li>Customs duty on passenger cars (CN 8703) is 0% — the cost sits in excise and VAT, not duty.</li><li>VAT 20% on the customs value plus excise.</li><li>Private vehicles up to 10 years old; commercial vehicles up to 15.</li><li>Durrës is the main RoRo port; the same corridor serves Kosovo and North Macedonia.</li></ul>
       <p class="note">Source : publications des douanes et des organismes de normalisation, vérifiées en 2026-11. Les règles changent — confirmez avant expédition.</p>
       
-      <h3 style="color:var(--navy);margin-top:26px">Taxes et coût rendu (2026)</h3><table style="border-collapse:collapse;font-size:13.5px"><tr><td style="padding:7px 14px 7px 0;color:#6b7787;white-space:nowrap;vertical-align:top">Droit d'importation</td><td style="padding:7px 0;color:var(--navy);font-weight:600;line-height:1.6">0% of CIF (most common band)</td></tr><tr><td style="padding:7px 14px 7px 0;color:#6b7787;white-space:nowrap;vertical-align:top">TVA et autres taxes</td><td style="padding:7px 0;color:var(--navy);font-weight:600;line-height:1.6">0% (charged on CIF + duty)</td></tr><tr><td style="padding:7px 14px 7px 0;color:#6b7787;white-space:nowrap;vertical-align:top">Coût rendu</td><td style="padding:7px 0;color:var(--navy);font-weight:600;line-height:1.6">CIF × 1.00 — landed at the port</td></tr><tr><td style="padding:7px 14px 7px 0;color:#6b7787">Source</td><td style="padding:7px 0;color:#6b7787;font-size:13px;word-break:break-all">https://ezautoglobal.com/zh/market-albania</td></tr></table>
-      
+      <h3 style="color:var(--navy);margin-top:26px">Taxes et coût rendu (2026)</h3><table style="border-collapse:collapse;font-size:13.5px"><tr><td style="padding:7px 14px 7px 0;color:#6b7787;white-space:nowrap;vertical-align:top">Droit d'importation</td><td style="padding:7px 0;color:var(--navy);font-weight:600;line-height:1.6">10% of CIF (most common band)</td></tr><tr><td style="padding:7px 14px 7px 0;color:#6b7787;white-space:nowrap;vertical-align:top">TVA et autres taxes</td><td style="padding:7px 0;color:var(--navy);font-weight:600;line-height:1.6">20% (charged on CIF + duty)</td></tr><tr><td style="padding:7px 14px 7px 0;color:#6b7787;white-space:nowrap;vertical-align:top">Coût rendu</td><td style="padding:7px 0;color:var(--navy);font-weight:600;line-height:1.6">CIF × 1.32 — landed at the port</td></tr><tr><td style="padding:7px 14px 7px 0;color:#6b7787">Source</td><td style="padding:7px 0;color:#6b7787;font-size:13px;word-break:break-all">https://ezautoglobal.com/zh/market-albania</td></tr></table>
+      <div class="calc" data-duty="0.1" data-vat="0.2" data-other="0.0" data-freight="900">
+  <h3>Calculateur de coût rendu</h3>
+  <p class="calc-sub">Saisissez une valeur FOB et voyez le coût approximatif dédouané.</p>
+  <div class="calc-row">
+    <label>FOB (USD)<input type="number" class="calc-fob" value="12000" min="1000" step="500"></label>
+    <div class="calc-out">
+      <span>Fret <b class="o-freight"></b></span>
+      <span>CIF <b class="o-cif"></b></span>
+      <span>Droits <b class="o-duty"></b></span>
+      <span>Autres frais <b class="o-other"></b></span>
+      <span>TVA <b class="o-vat"></b></span>
+      <span class="calc-total">Coût rendu <b class="o-landed"></b></span>
+      <span class="calc-ratio">≈ fois le FOB <b class="o-ratio"></b></span>
+    </div>
+  </div>
+  <p class="calc-note">Estimation avec la bande tarifaire la plus courante — à confirmer avec votre transitaire.</p>
+</div>
+<script>
+(function(){
+  var root = document.currentScript.previousElementSibling;
+  if (!root || !root.classList.contains('calc')) return;
+  var duty = +root.dataset.duty, vat = +root.dataset.vat, other = +root.dataset.other, freight = +root.dataset.freight;
+  var inp = root.querySelector('.calc-fob');
+  function money(v) { return '$' + Math.round(v).toLocaleString('en-US'); }
+  function draw() {
+    var fob = Math.max(0, +inp.value || 0);
+    var cif = fob + freight;
+    var d = cif * duty, o = cif * other, v = (cif + d + o) * vat;
+    var landed = cif + d + o + v;
+    root.querySelector('.o-freight').textContent = money(freight);
+    root.querySelector('.o-cif').textContent = money(cif);
+    root.querySelector('.o-duty').textContent = money(d);
+    root.querySelector('.o-other').textContent = money(o);
+    root.querySelector('.o-vat').textContent = money(v);
+    root.querySelector('.o-landed').textContent = money(landed);
+    root.querySelector('.o-ratio').textContent = fob ? (landed / fob).toFixed(2) + '×' : '—';
+  }
+  inp.addEventListener('input', draw);
+  draw();
+})();
+</script>
+
       <div class="guide"><div class="g-h"><b>Guide importateur (PDF, 1 page)</b></div><p class="g-d">Droits, TVA, limite d'âge, ports et coût rendu pour ce marché — les mêmes chiffres que cette page, sur une feuille à transmettre.</p><form class="g-f" data-pdf="../../../assets/guides/albania-fr.pdf" onsubmit="return bgSubmit(event)"><input type="email" name="email" required placeholder="Votre e-mail" autocomplete="email"><input type="hidden" name="market" value="albania"><input type="hidden" name="_subject" value="Buyer guide request — albania"><input type="hidden" name="_autoresponse" value="Merci de votre intérêt pour le marché albania.&#10;&#10;Votre guide importateur (PDF, 1 page) : ../../../assets/guides/albania-fr.pdf&#10;&#10;Nous livrons régulièrement ce marché. Pour le coût rendu d'un modèle précis, répondez avec le modèle, la quantité et le port de destination — réponse en un jour ouvré.&#10;&#10;Service export"><button type="submit">Obtenir le PDF</button></form><div class="g-ok" hidden><span>Votre fichier :</span> <a href="../../../assets/guides/albania-fr.pdf" download>Télécharger le guide</a></div><div class="g-n">Votre e-mail sert uniquement au suivi de ce marché. Pas de newsletter sans demande.</div></div>
 <script>
 (function(){

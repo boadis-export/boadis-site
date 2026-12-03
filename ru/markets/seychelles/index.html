@@ -30,8 +30,49 @@
       <ul style="font-size:14.5px;line-height:1.9"><li>Duty is ad valorem and includes an environmental levy that rises with engine size.</li><li>VAT 15% on the duty-paid value.</li><li>Used vehicles up to 5 years old — one of the tightest age limits in Africa.</li><li>Port Victoria (Mahé) is the only gateway; island freight adds cost for Praslin and La Digue.</li></ul>
       <p class="note">Источник: публикации таможни и органов по стандартизации, проверено 2026-11. Правила меняются — уточняйте перед отгрузкой.</p>
       
-      <h3 style="color:var(--navy);margin-top:26px">Налоги и стоимость доставки (2026)</h3><table style="border-collapse:collapse;font-size:13.5px"><tr><td style="padding:7px 14px 7px 0;color:#6b7787;white-space:nowrap;vertical-align:top">Импортная пошлина</td><td style="padding:7px 0;color:var(--navy);font-weight:600;line-height:1.6">0% of CIF (most common band)</td></tr><tr><td style="padding:7px 14px 7px 0;color:#6b7787;white-space:nowrap;vertical-align:top">НДС и прочие сборы</td><td style="padding:7px 0;color:var(--navy);font-weight:600;line-height:1.6">0% (charged on CIF + duty)</td></tr><tr><td style="padding:7px 14px 7px 0;color:#6b7787;white-space:nowrap;vertical-align:top">Стоимость с доставкой</td><td style="padding:7px 0;color:var(--navy);font-weight:600;line-height:1.6">CIF × 1.00 — landed at the port</td></tr><tr><td style="padding:7px 14px 7px 0;color:#6b7787">Источник</td><td style="padding:7px 0;color:#6b7787;font-size:13px;word-break:break-all">+</td></tr></table>
-      
+      <h3 style="color:var(--navy);margin-top:26px">Налоги и стоимость доставки (2026)</h3><table style="border-collapse:collapse;font-size:13.5px"><tr><td style="padding:7px 14px 7px 0;color:#6b7787;white-space:nowrap;vertical-align:top">Импортная пошлина</td><td style="padding:7px 0;color:var(--navy);font-weight:600;line-height:1.6">25% of CIF (most common band)</td></tr><tr><td style="padding:7px 14px 7px 0;color:#6b7787;white-space:nowrap;vertical-align:top">НДС и прочие сборы</td><td style="padding:7px 0;color:var(--navy);font-weight:600;line-height:1.6">15% (charged on CIF + duty)</td></tr><tr><td style="padding:7px 14px 7px 0;color:#6b7787;white-space:nowrap;vertical-align:top">Акциз</td><td style="padding:7px 0;color:var(--navy);font-weight:600;line-height:1.6">~10.0% of CIF (other charges)</td></tr><tr><td style="padding:7px 14px 7px 0;color:#6b7787;white-space:nowrap;vertical-align:top">Стоимость с доставкой</td><td style="padding:7px 0;color:var(--navy);font-weight:600;line-height:1.6">CIF × 1.55 — landed at the port</td></tr><tr><td style="padding:7px 14px 7px 0;color:#6b7787">Источник</td><td style="padding:7px 0;color:#6b7787;font-size:13px;word-break:break-all">+</td></tr></table>
+      <div class="calc" data-duty="0.25" data-vat="0.15" data-other="0.1" data-freight="1600">
+  <h3>Калькулятор стоимости доставки</h3>
+  <p class="calc-sub">Введите стоимость FOB и увидите примерную цену после растаможки.</p>
+  <div class="calc-row">
+    <label>FOB (долл.)<input type="number" class="calc-fob" value="12000" min="1000" step="500"></label>
+    <div class="calc-out">
+      <span>Фрахт <b class="o-freight"></b></span>
+      <span>CIF <b class="o-cif"></b></span>
+      <span>Пошлина <b class="o-duty"></b></span>
+      <span>Прочие сборы <b class="o-other"></b></span>
+      <span>НДС <b class="o-vat"></b></span>
+      <span class="calc-total">Итого <b class="o-landed"></b></span>
+      <span class="calc-ratio">≈ к FOB <b class="o-ratio"></b></span>
+    </div>
+  </div>
+  <p class="calc-note">Только оценка по самой распространённой ставке — уточняйте у брокера.</p>
+</div>
+<script>
+(function(){
+  var root = document.currentScript.previousElementSibling;
+  if (!root || !root.classList.contains('calc')) return;
+  var duty = +root.dataset.duty, vat = +root.dataset.vat, other = +root.dataset.other, freight = +root.dataset.freight;
+  var inp = root.querySelector('.calc-fob');
+  function money(v) { return '$' + Math.round(v).toLocaleString('en-US'); }
+  function draw() {
+    var fob = Math.max(0, +inp.value || 0);
+    var cif = fob + freight;
+    var d = cif * duty, o = cif * other, v = (cif + d + o) * vat;
+    var landed = cif + d + o + v;
+    root.querySelector('.o-freight').textContent = money(freight);
+    root.querySelector('.o-cif').textContent = money(cif);
+    root.querySelector('.o-duty').textContent = money(d);
+    root.querySelector('.o-other').textContent = money(o);
+    root.querySelector('.o-vat').textContent = money(v);
+    root.querySelector('.o-landed').textContent = money(landed);
+    root.querySelector('.o-ratio').textContent = fob ? (landed / fob).toFixed(2) + '×' : '—';
+  }
+  inp.addEventListener('input', draw);
+  draw();
+})();
+</script>
+
       <div class="guide"><div class="g-h"><b>Гид для импортёра (PDF, 1 стр.)</b></div><p class="g-d">Пошлины, НДС, ограничение по возрасту, порты и стоимость после растаможки — те же цифры, что на странице, в одном листе.</p><form class="g-f" data-pdf="../../../assets/guides/seychelles.pdf" onsubmit="return bgSubmit(event)"><input type="email" name="email" required placeholder="Ваш e-mail" autocomplete="email"><input type="hidden" name="market" value="seychelles"><input type="hidden" name="_subject" value="Buyer guide request — seychelles"><input type="hidden" name="_autoresponse" value="Спасибо за интерес к рынку seychelles.&#10;&#10;Ваш гид для импортёра (PDF, 1 стр.): ../../../assets/guides/seychelles.pdf&#10;&#10;Мы регулярно поставляем на этот рынок. Если нужна стоимость после растаможки для конкретной модели — ответьте моделью, количеством и портом назначения, ответим в течение рабочего дня.&#10;&#10;Отдел экспорта"><button type="submit">Получить PDF</button></form><div class="g-ok" hidden><span>Ваш файл:</span> <a href="../../../assets/guides/seychelles.pdf" download>Скачать гид</a></div><div class="g-n">E-mail используем только для связи по этому рынку. Рассылки — только по запросу.</div></div>
 <script>
 (function(){

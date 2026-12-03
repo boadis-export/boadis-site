@@ -30,8 +30,49 @@
       <ul style="font-size:14.5px;line-height:1.9"><li>Duty is progressive by engine size and can reach 80% for large-capacity cars.</li><li>VAT 13% on the duty-paid value.</li><li>Used imports are effectively closed; the market runs on new vehicles.</li><li>Landlocked: cargo discharges at Kolkata or Haldia and moves by rail/road to Birgunj.</li></ul>
       <p class="note">المصدر: منشورات الجمارك وهيئات المواصفات، تم التحقق منها في 2026-11. القواعد تتغير — أكّد قبل الشحن.</p>
       
-      <h3 style="color:var(--navy);margin-top:26px">الضرائب وتكلفة التسليم (2026)</h3><table style="border-collapse:collapse;font-size:13.5px"><tr><td style="padding:7px 14px 7px 0;color:#6b7787;white-space:nowrap;vertical-align:top">رسوم الاستيراد</td><td style="padding:7px 0;color:var(--navy);font-weight:600;line-height:1.6">0% of CIF (most common band)</td></tr><tr><td style="padding:7px 14px 7px 0;color:#6b7787;white-space:nowrap;vertical-align:top">ضريبة القيمة المضافة ورسوم أخرى</td><td style="padding:7px 0;color:var(--navy);font-weight:600;line-height:1.6">0% (charged on CIF + duty)</td></tr><tr><td style="padding:7px 14px 7px 0;color:#6b7787;white-space:nowrap;vertical-align:top">تكلفة التسليم</td><td style="padding:7px 0;color:var(--navy);font-weight:600;line-height:1.6">CIF × 1.00 — landed at the port</td></tr><tr><td style="padding:7px 14px 7px 0;color:#6b7787">المصدر</td><td style="padding:7px 0;color:#6b7787;font-size:13px;word-break:break-all">+</td></tr></table>
-      
+      <h3 style="color:var(--navy);margin-top:26px">الضرائب وتكلفة التسليم (2026)</h3><table style="border-collapse:collapse;font-size:13.5px"><tr><td style="padding:7px 14px 7px 0;color:#6b7787;white-space:nowrap;vertical-align:top">رسوم الاستيراد</td><td style="padding:7px 0;color:var(--navy);font-weight:600;line-height:1.6">80% of CIF (most common band)</td></tr><tr><td style="padding:7px 14px 7px 0;color:#6b7787;white-space:nowrap;vertical-align:top">ضريبة القيمة المضافة ورسوم أخرى</td><td style="padding:7px 0;color:var(--navy);font-weight:600;line-height:1.6">13% (charged on CIF + duty)</td></tr><tr><td style="padding:7px 14px 7px 0;color:#6b7787;white-space:nowrap;vertical-align:top">ضريبة الاستهلاك</td><td style="padding:7px 0;color:var(--navy);font-weight:600;line-height:1.6">~10.0% of CIF (other charges)</td></tr><tr><td style="padding:7px 14px 7px 0;color:#6b7787;white-space:nowrap;vertical-align:top">تكلفة التسليم</td><td style="padding:7px 0;color:var(--navy);font-weight:600;line-height:1.6">CIF × 2.15 — landed at the port</td></tr><tr><td style="padding:7px 14px 7px 0;color:#6b7787">المصدر</td><td style="padding:7px 0;color:#6b7787;font-size:13px;word-break:break-all">+</td></tr></table>
+      <div class="calc" data-duty="0.8" data-vat="0.13" data-other="0.1" data-freight="1100">
+  <h3>حاسبة التكلفة الواصلة</h3>
+  <p class="calc-sub">جرّب قيمة FOB لترى تكلفة السيارة بعد التخليص تقريبًا.</p>
+  <div class="calc-row">
+    <label>FOB (دولار)<input type="number" class="calc-fob" value="12000" min="1000" step="500"></label>
+    <div class="calc-out">
+      <span>الشحن <b class="o-freight"></b></span>
+      <span>CIF <b class="o-cif"></b></span>
+      <span>الرسوم <b class="o-duty"></b></span>
+      <span>رسوم أخرى <b class="o-other"></b></span>
+      <span>ضريبة القيمة المضافة <b class="o-vat"></b></span>
+      <span class="calc-total">التكلفة الواصلة <b class="o-landed"></b></span>
+      <span class="calc-ratio">≈ مضاعف FOB <b class="o-ratio"></b></span>
+    </div>
+  </div>
+  <p class="calc-note">تقدير فقط بأكثر فئة رسوم شيوعًا — تأكّد مع مخلّصك الجمركي.</p>
+</div>
+<script>
+(function(){
+  var root = document.currentScript.previousElementSibling;
+  if (!root || !root.classList.contains('calc')) return;
+  var duty = +root.dataset.duty, vat = +root.dataset.vat, other = +root.dataset.other, freight = +root.dataset.freight;
+  var inp = root.querySelector('.calc-fob');
+  function money(v) { return '$' + Math.round(v).toLocaleString('en-US'); }
+  function draw() {
+    var fob = Math.max(0, +inp.value || 0);
+    var cif = fob + freight;
+    var d = cif * duty, o = cif * other, v = (cif + d + o) * vat;
+    var landed = cif + d + o + v;
+    root.querySelector('.o-freight').textContent = money(freight);
+    root.querySelector('.o-cif').textContent = money(cif);
+    root.querySelector('.o-duty').textContent = money(d);
+    root.querySelector('.o-other').textContent = money(o);
+    root.querySelector('.o-vat').textContent = money(v);
+    root.querySelector('.o-landed').textContent = money(landed);
+    root.querySelector('.o-ratio').textContent = fob ? (landed / fob).toFixed(2) + '×' : '—';
+  }
+  inp.addEventListener('input', draw);
+  draw();
+})();
+</script>
+
       <div class="guide"><div class="g-h"><b>دليل المستورد (PDF، صفحة واحدة)</b></div><p class="g-d">الرسوم وضريبة القيمة المضافة وحد العمر والموانئ والتكلفة النهائية لهذا السوق — نفس الأرقام الموجودة في هذه الصفحة في ورقة واحدة.</p><form class="g-f" data-pdf="../../../assets/guides/nepal-ar.pdf" onsubmit="return bgSubmit(event)"><input type="email" name="email" required placeholder="بريدك الإلكتروني" autocomplete="email"><input type="hidden" name="market" value="nepal"><input type="hidden" name="_subject" value="Buyer guide request — nepal"><input type="hidden" name="_autoresponse" value="شكراً لاهتمامكم بسوق nepal.&#10;&#10;دليل المستورد (PDF، صفحة واحدة): ../../../assets/guides/nepal-ar.pdf&#10;&#10;نشحن إلى هذا السوق بانتظام. للحصول على التكلفة النهائية لطراز معين، أرسل الطراز والكمية وميناء الوصول — نجيب خلال يوم عمل واحد.&#10;&#10;قسم التصدير"><button type="submit">احصل على الملف</button></form><div class="g-ok" hidden><span>هذا ملفك:</span> <a href="../../../assets/guides/nepal-ar.pdf" download>تحميل الدليل</a></div><div class="g-n">نستخدم بريدك لمتابعة هذا السوق فقط. لا رسائل دورية إلا إذا طلبتها.</div></div>
 <script>
 (function(){
