@@ -135,12 +135,22 @@ cSel.value = DEF_C >= 0 ? DEF_C : 0;
 mSel.value = D.models[DEF_M].name;
 fIn.value = D.models[DEF_M].lo;
 
+// 深链：/check/?c=algeria&m=Geely%20Monjaro&f=16211
+const QS = new URLSearchParams(location.search);
+if (QS.get('c')) {
+  const ci = D.countries.findIndex(x => x.slug === QS.get('c'));
+  if (ci >= 0) cSel.value = ci;
+}
+if (QS.get('m')) { mSel.value = QS.get('m'); pickModel(true); }
+if (QS.get('f')) { const v = Number(QS.get('f')); if (v >= 1000) fIn.value = v; }
+
 const money = n => '$' + Math.round(n).toLocaleString();
 const pct = n => (Math.round(n * 100) / 100).toString() + '%';
 
 function verdict(c, m) {
   let level = 'ok', why = [];
   const age = c.age || '';
+  if (!c.rates) { level = 'warn'; why.push('这个国家的税率库还没核实，落地价暂缺；下面的准入条件可以先看'); }
   if (c.drive && c.drive.indexOf('右') >= 0) { level = 'bad'; why.push('右舵市场：中国左舵车不能直接上牌'); }
   if (/二手车.{0,6}禁止|禁止.{0,6}二手车|禁止进口/.test(age)) { level = 'bad'; why.push('二手车禁止进口：' + age); }
   else if (/3 年|三年/.test(age) && /二手车/.test(age)) { if (level !== 'bad') level = 'warn'; why.push('二手车车龄上限很紧：' + age); }
