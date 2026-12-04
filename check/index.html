@@ -241,7 +241,10 @@ function landedOf(c, fob) {
 
 function deepCard(c) {
   const d = (D.deep || {})[c.slug];
-  if (!d) return '';
+  if (!d) return `<div class="card"><h3>认证、检验与单证</h3>
+    <div class="kv"><span>认证 / 检验</span><b>该国暂无核实口径</b></div>
+    <div class="kv"><span>建议</span><b>发货前向报关行确认是否需要第三方检验（PVoC / CoC / PSI）</b></div>
+    <div class="muted" style="margin-top:6px">口径：待核 · 可在询价时索要该国的认证与单证清单</div></div>`;
   const docs = (d.docs || []).join('、');
   return `<div class="card"><h3>认证、检验与单证</h3>
     <div class="kv"><span>准入 / 认证</span><b>${d.cert || '—'}</b></div>
