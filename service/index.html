@@ -76,9 +76,12 @@ section{padding:66px 0}
 .cases{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
 .case{border:1px solid #e6ebf3;border-radius:12px;overflow:hidden;background:#fff}
 .case img{width:100%;height:330px;object-fit:contain;background:#f4f7fc;display:block}
+.case.tall img{object-fit:cover;object-position:top center}
 .case .cap{padding:14px 18px;border-top:1px solid #e6ebf3}
 .case .cap b{font-size:15px}
 .case .cap span{display:block;color:#6d7b92;font-size:13px;margin-top:4px}
+.case .cap .go{display:inline-block;margin-top:10px;font-size:13px;font-weight:700;color:#ff7a1a;text-decoration:none;border-bottom:1px solid rgba(255,122,26,.35);padding-bottom:1px}
+.case .cap .go:hover{color:#e8690c;border-bottom-color:#e8690c}
 
 .trial{display:grid;grid-template-columns:1.05fr 1fr;gap:26px;align-items:center;
   background:#fff7f1;border:1px solid #f6dfd0;border-radius:16px;padding:30px}
@@ -255,8 +258,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     <h2>四类出口企业的样板站</h2>
     <p>同样一个底座，按你的客群换皮、换语言、换重点车型。</p></div>
   <div class="cases">
-    <div class="case"><img src="assets/shot-cars.jpg" alt="综合出口">
-      <div class="cap"><b>综合出口企业</b><span>多品牌、多车型，以“车型全 + 交付稳”为主诉求</span></div></div>
+    <div class="case tall"><img src="assets/shot-cars.jpg" alt="综合出口">
+      <div class="cap"><b>综合出口企业</b><span>多品牌、多车型，以“车型全 + 交付稳”为主诉求</span>
+        <a class="go" href="https://boadis.com/" target="_blank" rel="noopener">打开这个样板站 →</a></div></div>
     <div class="case"><img src="assets/shot-spec.jpg" alt="新能源出口">
       <div class="cap"><b>新能源出口</b><span>参数对比 + 认证信息前置，右舵 / 左舵分开列</span></div></div>
     <div class="case"><img src="assets/shot-docs.png" alt="单证与随车文件">
