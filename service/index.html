@@ -120,6 +120,20 @@ section{padding:66px 0}
 .price li{font-size:13px;color:#4d5b74;padding-left:16px;position:relative;margin-bottom:7px}
 .price li:before{content:"✓";position:absolute;left:0;color:#ff8a3d;font-size:12px}
 
+.channel{margin-top:22px;background:#f7fbff;border:1px solid #dce8f6;border-left:4px solid #2f6fb2;
+  border-radius:12px;padding:24px 26px}
+.channel .ch-top{display:flex;justify-content:space-between;align-items:flex-end;gap:18px;flex-wrap:wrap}
+.channel .tag{font-size:12px;letter-spacing:.14em;color:#2f6fb2;font-weight:700}
+.channel h3{font-size:20px;line-height:1.35;margin:6px 0 4px}
+.channel .ch-price{white-space:nowrap;color:#1a2233}
+.channel .ch-price b{font-size:28px;letter-spacing:-.5px}
+.channel .ch-price small{font-size:13px;color:#5a6880}
+.channel .ch-price span{display:block;font-size:12.5px;color:#5a6880;margin-top:2px}
+.channel p{font-size:13.5px;color:#53617a;margin-top:10px}
+.channel ul{list-style:none;margin-top:12px;display:grid;grid-template-columns:1fr 1fr;gap:8px 24px}
+.channel li{font-size:13px;color:#4d5b74;padding-left:16px;position:relative}
+.channel li:before{content:"·";position:absolute;left:4px;color:#2f6fb2;font-weight:700}
+
 .steps{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
 .step{position:relative;padding-top:26px}
 .step:before{content:"";position:absolute;top:8px;left:0;width:100%;height:1px;background:#e2e8f2}
@@ -163,11 +177,13 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   .pains,.fit,.prices,.steps,.sys{grid-template-columns:1fr 1fr}
   .mods,.cases{grid-template-columns:1fr}
   .contact .wrap,.trial,.check{grid-template-columns:1fr}
+  .channel ul{grid-template-columns:1fr}
   .check .go{text-align:left}
   .hero h1{font-size:34px}
 }
 @media(max-width:640px){
   .pains,.fit,.prices,.steps,.bound,.sys{grid-template-columns:1fr}
+  .channel{padding:20px 18px}
   .hero h1{font-size:27px}.sec-head h2{font-size:23px}
   .hero .kicker{font-size:10px;letter-spacing:.09em}
   .topbar .wrap span+span{display:none}
@@ -298,13 +314,13 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   <div class="trial">
     <div>
       <div style="font-size:12px;letter-spacing:.14em;color:#c06a2b;font-weight:700">SMALL FIRST STEP</div>
-      <h3>先花 2,980 做一个国家，再决定要不要全站</h3>
+      <h3>先花 2,980 做一个国家，再决定要不要全站或国家频道</h3>
       <p>把第一笔钱降到“不用开会”的额度：先看一个国家页能不能带来像样的询盘。</p>
-      <ul><li>1 个定制目的国页：准入、认证、税费与落地成本、物流航段</li><li>3 个车型页：参数、40HQ 装柜台数、FOB 区间（可打码）</li><li>询盘表单 + 1 张规格单页，可直接发客户</li><li>3–5 个工作日交付；签约正式站全额抵扣</li><li>不做：全站、多语种、单证（这些在正式站里做）</li></ul>
+      <ul><li>1 个定制目的国页：准入、认证、税费与落地成本、物流航段</li><li>3 个车型页：参数、40HQ 装柜台数、FOB 区间（可打码）</li><li>询盘表单 + 1 张规格单页，可直接发客户</li><li>3–5 个工作日交付；可全额抵扣正式站，或抵国家频道订阅首年（补 ¥1,000），二选一</li><li>不做：全站、多语种、单证（这些在正式站里做）</li></ul>
     </div>
     <div>
       <div class="amt">¥2,980 <small>可全额抵扣</small></div>
-      <p style="margin-top:10px">签约正式站时这 2,980 全额抵掉；不满意，页你留着。</p>
+      <p style="margin-top:10px">签约正式站时这 2,980 全额抵掉；改买国家频道订阅（首年 3,980/国）也能抵，补差额 1,000；两种抵扣二选一，不叠加。不满意，页你留着。</p>
       <a class="btn btn-main" href="#contact" style="margin-top:18px">先做一国试做</a>
     </div>
   </div>
@@ -314,11 +330,27 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   <div class="sec-head"><div class="tag">PRICING</div>
     <h2>四档价格，先小后大</h2>
     <p>一次性建设费 + 年度维护费分开写清楚；不含项也写清楚，避免后面扯皮。</p></div>
-  <div class="prices"><div class="price"><div class="pn">起步</div><div class="pl">STARTER</div><div class="amt">¥9,800<small> / 首年</small></div><div class="desc">先有一套能对外报价的官网</div><ul><li>单语独立站（英）</li><li>20 款车型 + 图片处理</li><li>全国家基础频道（公开摘要）</li><li>定制目的国页 5 个</li><li>询盘表单直达邮箱</li><li>单证模板 7 套（不含代办）</li><li>次年 ¥4,800（含数据更新 + 6 次改稿）</li></ul></div><div class="price hot"><div class="hot-tag">多数人选</div><div class="pn">标准</div><div class="pl">STANDARD</div><div class="amt">¥15,800<small> / 首年</small></div><div class="desc">网站 + 车型库 + 询盘 + 单证</div><ul><li>三语站点（英 / 西 / 阿）</li><li>60 款车型 + 规格单页</li><li>全国家基础频道（公开摘要）</li><li>定制目的国页 5 个（超出 ¥300/个）</li><li>40HQ 装载量自动测算</li><li>落地成本计算器 + Buyer Guide 留资</li><li>线索评分 + 按国家分派</li><li>询盘导出 + 小满 OKKI 字段映射</li><li>单证 7 套 + 录入表 + 校验</li><li>每季度一页报表</li><li>次年 ¥7,800（含数据更新 + 12 次改稿）</li></ul></div><div class="price"><div class="pn">专业版</div><div class="pl">PROFESSIONAL</div><div class="amt">¥25,800<small> / 首年</small></div><div class="desc">五语站 + 全车型 + 单证 + 客户门户</div><ul><li>五语站点（英 / 西 / 阿 / 俄 / 法）</li><li>全部车型 + 商用车线</li><li>全国家基础频道（公开摘要）</li><li>定制目的国页不限（按需逐个加）</li><li>CRM 实时对接（Webhook）</li><li>单证 + 客户门户</li><li>每月报表 + 季度复盘会</li><li>次年 ¥12,800（含数据更新 + 无限次改稿）</li></ul></div><div class="price"><div class="pn">定制</div><div class="pl">ENTERPRISE</div><div class="amt">面议<small> 按模块报价</small></div><div class="desc">流程复杂、要多系统打通</div><ul><li>多主体、多语言、多品牌并行</li><li>与现有 ERP / 财务系统对接</li><li>私有化部署或混合部署</li><li>专属实施与培训</li></ul></div></div>
+  <div class="prices"><div class="price"><div class="pn">起步</div><div class="pl">STARTER</div><div class="amt">¥9,800<small> / 首年</small></div><div class="desc">先有一套能对外报价的官网</div><ul><li>单语独立站（英）</li><li>20 款车型 + 图片处理</li><li>全国家基础频道（公开摘要，公开可搜、不锁）</li><li>定制目的国页 5 个</li><li>询盘表单直达邮箱</li><li>单证模板 7 套（不含代办）</li><li>次年 ¥4,800（含数据更新 + 6 次改稿）</li></ul></div><div class="price hot"><div class="hot-tag">多数人选</div><div class="pn">标准</div><div class="pl">STANDARD</div><div class="amt">¥15,800<small> / 首年</small></div><div class="desc">网站 + 车型库 + 询盘 + 单证</div><ul><li>三语站点（英 / 西 / 阿）</li><li>60 款车型 + 规格单页</li><li>全国家基础频道（公开摘要，公开可搜、不锁）</li><li>定制目的国页 5 个（超出 ¥300/个）</li><li>40HQ 装载量自动测算</li><li>落地成本计算器 + Buyer Guide 留资</li><li>线索评分 + 按国家分派</li><li>询盘导出 + 小满 OKKI 字段映射</li><li>单证 7 套 + 录入表 + 校验</li><li>每季度一页报表</li><li>次年 ¥7,800（含数据更新 + 12 次改稿）</li></ul></div><div class="price"><div class="pn">专业版</div><div class="pl">PROFESSIONAL</div><div class="amt">¥25,800<small> / 首年</small></div><div class="desc">五语站 + 全车型 + 单证 + 客户门户</div><ul><li>五语站点（英 / 西 / 阿 / 俄 / 法）</li><li>全部车型 + 商用车线</li><li>全国家基础频道（公开摘要，公开可搜、不锁）</li><li>定制目的国页不限（按需逐个加）</li><li>CRM 实时对接（Webhook）</li><li>单证 + 客户门户</li><li>每月报表 + 季度复盘会</li><li>次年 ¥12,800（含数据更新 + 无限次改稿）</li></ul></div><div class="price"><div class="pn">定制</div><div class="pl">ENTERPRISE</div><div class="amt">面议<small> 按模块报价</small></div><div class="desc">流程复杂、要多系统打通</div><ul><li>多主体、多语言、多品牌并行</li><li>与现有 ERP / 财务系统对接</li><li>私有化部署或混合部署</li><li>专属实施与培训</li></ul></div></div>
+  <div class="channel">
+    <div class="ch-top">
+      <div><div class="tag">COUNTRY CHANNEL · 按国加购</div>
+        <h3>国家频道订阅（试销价，不包含在三档套餐内）</h3></div>
+      <div class="ch-price"><b>¥3,980</b><small> / 国 / 首年</small><span>次年起 ¥2,980 / 国 / 年（按国续费）</span></div>
+    </div>
+    <p>每国含：该国全部车型适配 + 卖家看卡（内部适配工作视图）+ 买家看卡（白标、免登录专属链接）+ 询盘回流 + 年度数据更新。买家看卡、提交询盘免费。</p>
+    <ul>
+      <li>全国家基础频道（公开摘要）三档已含，公开可搜索、不锁；付费国家频道锁的是深水区。</li>
+      <li>单国试做包 ¥2,980 可抵首年：改买国家频道订阅补 ¥1,000，或抵正式站；二选一，不叠加。</li>
+      <li>深度核验 / 待核字段补全单列另计，按「国家 × 字段 × SLA」报价，不含在频道订阅内。</li>
+      <li>定制目的国页 ¥300/个是静态营销页制作费，不含国家频道订阅授权。</li>
+      <li>客户门户 / 买家账号首单 PI 回签后开通，与买家看卡的免登录链接不是同一项。</li>
+    </ul>
+  </div>
   <p style="margin-top:22px;color:#6b7990;font-size:13px">价格含：需求梳理、设计、开发、上线、1 次培训。
   不含：域名与服务器的后续年费（约 600–1,200/年）、第三方广告投放、客户自备内容的翻译与拍摄、报关代办。</p>
-  <p style="margin-top:10px;color:#6b7990;font-size:13px">专业版不含订单 / 售后（可单买）；全链路系统版含专业版站 + 订单/VIN + 售后 + 人工 PI / 收款登记 + 首单 PI 回签后开买家账号（不等付款）。
-  全国家基础频道只含公开摘要；深度国别核验 / 按需补全 / 年度维护按“国家 × 字段 × SLA”另计；定制目的国页 300 元/个。客户门户 / 买家账号：首单 PI 回签确认后开通（不等付款）。</p>
+  <p style="margin-top:10px;color:#6b7990;font-size:13px">三档均已含「全国家基础频道（公开摘要）」（公开可搜、不锁）；国家频道订阅按国加购（试销价见上），不包含在三档内。
+  专业版不含订单 / 售后（可单买）；全链路系统版含专业版站 + 订单/VIN + 售后 + 人工 PI / 收款登记 + 首单 PI 回签后开买家账号（不等付款）。
+  深度核验 / 待核字段补全单列另计；定制目的国页 300 元/个仅静态页制作费，不含频道授权。客户门户 / 买家账号与买家看卡的免登录链接不是同一项。</p>
 </div></section>
 
 <section><div class="wrap">
@@ -349,7 +381,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 
 <section><div class="wrap faq">
   <div class="sec-head"><div class="tag">FAQ</div><h2>常见问题</h2></div>
-  <details open><summary>和普通建站公司有什么区别？</summary><p>建站公司交付的是页面，我们交付的是页面加一套数据：车型库、询盘库、VIN 台账、单证模板。页面可以换，数据是你的资产，导出就是标准 Excel。</p></details><details><summary>我们已经有官网了，能用吗？</summary><p>能。先做一次现状体检（免费），能保留的保留，只补缺的模块；不要求推倒重来。</p></details><details><summary>多久能上线？</summary><p>起步 10–14 天；标准 3 周左右；专业版 4–5 周，取决于车型资料和单证模板的齐备程度。</p></details><details><summary>SEO 和 Google 广告你们做吗？</summary><p>做基础优化（站点结构、多语言 hreflang、页面速度），但不承诺排名和投放 ROI——这两件事取决于预算与市场，任何承诺都是话术。</p></details><details><summary>数据放在哪？安全吗？</summary><p>默认部署在你自己的服务器或我们代管的独立实例，数据归属写进合同；不与其他客户混用。</p></details><details><summary>以后不想用了怎么办？</summary><p>合同期满导出全部数据（Excel + 图片 + 文案），网站源码一并交付，不锁死。</p></details><details><summary>国别数据怎么收费？</summary><p>全国家基础频道只含公开摘要；深度核验、按需补全与年度维护按“国家 × 字段 × SLA”另计；定制目的国页按 300 元/个。</p></details>
+  <details open><summary>和普通建站公司有什么区别？</summary><p>建站公司交付的是页面，我们交付的是页面加一套数据：车型库、询盘库、VIN 台账、单证模板。页面可以换，数据是你的资产，导出就是标准 Excel。</p></details><details><summary>我们已经有官网了，能用吗？</summary><p>能。先做一次现状体检（免费），能保留的保留，只补缺的模块；不要求推倒重来。</p></details><details><summary>多久能上线？</summary><p>起步 10–14 天；标准 3 周左右；专业版 4–5 周，取决于车型资料和单证模板的齐备程度。</p></details><details><summary>SEO 和 Google 广告你们做吗？</summary><p>做基础优化（站点结构、多语言 hreflang、页面速度），但不承诺排名和投放 ROI——这两件事取决于预算与市场，任何承诺都是话术。</p></details><details><summary>数据放在哪？安全吗？</summary><p>默认部署在你自己的服务器或我们代管的独立实例，数据归属写进合同；不与其他客户混用。</p></details><details><summary>以后不想用了怎么办？</summary><p>合同期满导出全部数据（Excel + 图片 + 文案），网站源码一并交付，不锁死。</p></details><details><summary>国别数据和国家频道怎么收费？</summary><p>全国家基础频道（公开摘要）三档已含，公开可搜索、不锁；国家频道订阅按国加购，试销价首年 3,980 元/国、次年起 2,980 元/国/年，含卖家看卡、买家看卡（免登录）、询盘回流与年度数据更新。深度核验、待核字段补全单列另计，按“国家 × 字段 × SLA”报价；定制目的国页 300 元/个只是静态页制作费，不含频道订阅授权。</p></details>
 </div></section>
 
 <div class="contact" id="contact"><div class="wrap">
